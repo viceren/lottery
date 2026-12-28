@@ -1,7 +1,7 @@
 services:
   # 后端服务
   - type: web
-    name: draw-lots-backend
+    name: viceren-lottery-backend
     env: node
     plan: free
     rootDir: server
@@ -11,12 +11,12 @@ services:
       - key: CLIENT_URL
         fromService:
           type: static
-          name: draw-lots-frontend
+          name: viceren-lottery-frontend
           property: url
 
   # 前端服务
   - type: static
-    name: draw-lots-frontend
+    name: viceren-lottery-frontend
     rootDir: client
     buildCommand: npm install && npm run build
     publishDir: dist
@@ -24,5 +24,5 @@ services:
       - key: VITE_BACKEND_URL
         fromService:
           type: web
-          name: draw-lots-backend
+          name: viceren-lottery-backend
           property: host
