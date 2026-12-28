@@ -85,10 +85,10 @@ body {
   border: 1px solid #cbd5e1;
 }
 
-.toast.role-主 { background: #fee2e2; border-color: #ef4444; }
-.toast.role-正 { background: #fef08a; border-color: #eab308; }
-.toast.role-反 { background: #e9d5ff; border-color: #a855f7; }
-.toast.role-空 { background: #f3f4f6; border-color: #9ca3af; }
+.toast.role-zhu { background: #fde3e3; border-color: #f08a8a; }
+.toast.role-zheng { background: #fdf3a8; border-color: #e2c54a; }
+.toast.role-fan { background: #ecd9fb; border-color: #b98ae6; }
+.toast.role-kong { background: #f3f4f6; border-color: #9ca3af; }
 
 .panel {
   border: 1px solid #e5e7eb;
@@ -281,25 +281,34 @@ body {
   animation: pulse 1.2s infinite;
 }
 
-.player.revealed.role-主 {
-  background: #fee2e2;
-  border-color: #ef4444;
+/* 角色背景色：主=粉 正=黄 反=紫 空=白 */
+.player.revealed.role-zhu {
+  background: #fde3e3;
+  border-color: #f08a8a;
 }
 
-.player.revealed.role-正 {
-  background: #fef08a;
-  border-color: #eab308;
+.player.revealed.role-zhu .player-role { color: #c0392b; }
+
+.player.revealed.role-zheng {
+  background: #fdf3a8;
+  border-color: #e2c54a;
 }
 
-.player.revealed.role-反 {
-  background: #e9d5ff;
-  border-color: #a855f7;
+.player.revealed.role-zheng .player-role { color: #9a6b00; }
+
+.player.revealed.role-fan {
+  background: #ecd9fb;
+  border-color: #b98ae6;
 }
 
-.player.revealed.role-空 {
-  background: #f9fafb;
+.player.revealed.role-fan .player-role { color: #6b21a8; }
+
+.player.revealed.role-kong {
+  background: #ffffff;
   border-color: #d1d5db;
 }
+
+.player.revealed.role-kong .player-role { color: #4b5563; }
 
 .player-hint.clickable:hover {
   text-decoration: underline;
@@ -387,9 +396,9 @@ body {
   font-weight: bold;
 }
 
-.role-pill.role-主 { background: #fee2e2; color: #b91c1c; }
-.role-pill.role-正 { background: #fef08a; color: #854d0e; }
-.role-pill.role-反 { background: #e9d5ff; color: #6b21a8; }
+.role-pill.role-zhu { background: #fde3e3; color: #c0392b; }
+.role-pill.role-zheng { background: #fdf3a8; color: #9a6b00; }
+.role-pill.role-fan { background: #ecd9fb; color: #6b21a8; }
 
 .history-players {
   font-size: 0.8rem;

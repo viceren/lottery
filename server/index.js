@@ -24,7 +24,7 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 3001;
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const MONGODB_DB = process.env.MONGODB_DB || 'lottery';
-const ADMIN = 'admin';
+const ADMIN = 'ad';
 const MIN_CAPACITY = 7;
 const WINNER_ROLES = ['主', '正', '正', '正', '反', '反', '反'];
 const NAME_RE = /^[\u4e00-\u9fa5]{1,10}$/;
@@ -263,6 +263,16 @@ io.on('connection', (socket) => {
     state.excluded = [];
     state.selectionCount = {};
     state.phase = state.capacity >= MIN_CAPACITY ? 'signup' : 'idle';
+    commit();
+  });
+
+  // 管理员清空历史记录，轮次/循环编号归零（名单与排除记录不变）
+  socket.on('clearHistory', ({ username }) => {
+    if (!isAdmin(username)) return fail(socket, '只有管理员可以清空历史');
+    if (state.phase === 'reveal') return fail(socket, '请先结束本轮，再清空历史');
+    state.history = [];
+    state.round = 0;
+    state.cycle = 1;
     commit();
   });
 

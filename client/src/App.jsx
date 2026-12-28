@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import io from 'socket.io-client';
-import { User, LogOut, Play, Users, Eye, CheckCircle, RotateCcw } from 'lucide-react';
+import { User, LogOut, Play, Users, Eye, CheckCircle, RotateCcw, Trash2 } from 'lucide-react';
 
 const getBackendUrl = () => {
   let url = (import.meta.env.VITE_BACKEND_URL || '').trim();
@@ -41,6 +41,8 @@ const EMPTY_STATE = {
   history: []
 };
 
+const ROLE_CLASS = { '主': 'zhu', '正': 'zheng', '反': 'fan', '空': 'kong' };
+
 const formatTime = (iso) => {
   const d = new Date(iso);
   const pad = (n) => String(n).padStart(2, '0');
@@ -56,7 +58,7 @@ function App() {
   const [error, setError] = useState('');
   const [toast, setToast] = useState(null);
 
-  const isAdmin = username === 'admin';
+  const isAdmin = username === 'ad';
   const isRegistered = gameState.players.includes(username);
 
   useEffect(() => {
@@ -97,7 +99,7 @@ function App() {
     e.preventDefault();
     const trimmedUsername = username.trim();
     const isChinese = /^[\u4e00-\u9fa5]+$/.test(trimmedUsername);
-    if (!isChinese && trimmedUsername !== 'admin') {
+    if (!isChinese && trimmedUsername !== 'ad') {
       showError('请输入您的姓名！（仅支持汉字）');
       return;
     }
@@ -125,6 +127,12 @@ function App() {
     }
   };
 
+  const handleClearHistory = () => {
+    if (window.confirm('确定清空全部历史记录吗？')) {
+      socket.emit('clearHistory', { username });
+    }
+  };
+
   const handleLogout = () => {
     setIsLoggedIn(false);
     setUsername('');
@@ -137,7 +145,7 @@ function App() {
         <form onSubmit={handleLogin} className="login-form">
           <input
             type="text"
-            placeholder="请输入您的姓名（管理员请输入 admin）"
+            placeholder="请输入您的姓名"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
@@ -172,7 +180,7 @@ function App() {
 
       {error && <div className="alert alert-err">{error}</div>}
       {toast && (
-        <div className={`alert toast role-${toast.role}`}>
+        <div className={`alert toast role-${ROLE_CLASS[toast.role] || 'kong'}`}>
           {toast.name} 抽到：<strong>{toast.role}</strong>
         </div>
       )}
@@ -216,6 +224,11 @@ function App() {
                   {players.length > 0 && (
                     <button onClick={handleResetRoster} className="btn btn-danger">
                       <RotateCcw size={18} /> 重置名单
+                    </button>
+                  )}
+                  {gameState.history.length > 0 && (
+                    <button onClick={handleClearHistory} className="btn btn-danger">
+                      <Trash2 size={18} /> 清空历史
                     </button>
                   )}
                 </div>
@@ -278,7 +291,7 @@ function App() {
                 return (
                   <div
                     key={name}
-                    className={`player ${role ? `revealed role-${role}` : ''} ${isExcluded && phase !== 'reveal' ? 'excluded' : ''} ${name === username ? 'me' : ''}`}
+                    className={`player ${role ? `revealed role-${ROLE_CLASS[role]}` : ''} ${isExcluded && phase !== 'reveal' ? 'excluded' : ''} ${name === username ? 'me' : ''}`}
                     onClick={() => canReveal && handleReveal(name)}
                   >
                     <div className="player-name">{name}</div>
@@ -327,7 +340,7 @@ function App() {
                 <div className="history-roles">
                   {['主', '正', '反'].map((r) => (
                     <div key={r} className="history-role">
-                      <span className={`role-pill role-${r}`}>{r}</span>
+                      <span className={`role-pill role-${ROLE_CLASS[r]}`}>{r}</span>
                       {Object.keys(h.roles).filter((n) => h.roles[n] === r).join('、')}
                     </div>
                   ))}
