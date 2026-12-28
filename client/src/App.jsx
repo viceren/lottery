@@ -130,7 +130,7 @@ function App() {
   if (!isLoggedIn) {
     return (
       <div className="card">
-        <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>辩论随机分组系统</h2>
+        <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>辩论抽奖系统</h2>
         <form onSubmit={handleLogin} className="login-form">
           <input
             type="text"
