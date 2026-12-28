@@ -15,9 +15,3 @@ services:
     rootDir: client
     buildCommand: npm install && npm run build
     staticPublishPath: dist
-    envVars:
-      - key: VITE_BACKEND_URL
-        fromService:
-          type: web
-          name: viceren-lottery-backend
-          property: host

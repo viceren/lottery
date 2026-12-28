@@ -3,12 +3,15 @@ import io from 'socket.io-client';
 import { User, LogOut, Play, Users, Eye, CheckCircle, RotateCcw } from 'lucide-react';
 
 const getBackendUrl = () => {
-  let url = import.meta.env.VITE_BACKEND_URL;
-  if (!url && window.location.hostname.includes('onrender.com')) {
-    url = window.location.hostname.replace('-frontend', '-backend');
+  let url = (import.meta.env.VITE_BACKEND_URL || '').trim();
+  const hostname = window.location.hostname;
+  // 环境变量不是完整域名时忽略，按前端自身域名推导后端地址
+  if (!url.includes('.')) {
+    url = hostname.includes('onrender.com')
+      ? hostname.replace('-frontend', '-backend')
+      : 'http://localhost:3001';
   }
-  if (!url) url = 'http://localhost:3001';
-  if (url.includes('onrender.com') && !url.startsWith('http')) {
+  if (!url.startsWith('http')) {
     return `https://${url}`;
   }
   return url;
