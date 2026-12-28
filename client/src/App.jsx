@@ -185,7 +185,7 @@ function App() {
               <>
                 <div className="admin-row">
                   <label>
-                    参与人数 N
+                    参与人数
                     <input
                       type="number"
                       min={MIN_CAPACITY}
